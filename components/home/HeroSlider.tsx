@@ -13,7 +13,7 @@ const slides = [
 
 export function HeroSlider() {
   return (
-    <div className="absolute inset-0 -z-20 overflow-hidden bg-[#F5F2ED]" aria-label="Kamora Tech project highlights" role="img">
+    <div className="absolute inset-0 -z-20 overflow-hidden bg-[#FFFFFF]" aria-label="Kamora Tech project highlights" role="img">
       {slides.map((slide, index) => (
         <Image
           key={slide.src}
@@ -27,10 +27,10 @@ export function HeroSlider() {
           style={{ animationDelay: `${index * 2}s` }}
         />
       ))}
-      <div className="pointer-events-none absolute inset-0" style={{ backgroundColor: "rgba(255, 255, 255, 0.24)" }} aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0" style={{ backgroundColor: "rgba(255, 255, 255, 0.12)" }} aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.52) 48%, rgba(255,255,255,0.16) 100%)" }}
+        style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.46) 46%, rgba(255,255,255,0.08) 100%)" }}
         aria-hidden="true"
       />
     </div>

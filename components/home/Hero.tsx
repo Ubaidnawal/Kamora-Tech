@@ -22,12 +22,12 @@ export function Hero() {
 
   return (
     <section
-      className="hero-precision relative flex min-h-dvh flex-col overflow-hidden pb-4 pt-24 lg:pt-32"
+      className="hero-precision relative flex min-h-[88svh] flex-col overflow-hidden pb-2 pt-24 sm:min-h-[84svh] lg:min-h-[80svh] lg:pt-28"
       aria-labelledby="hero-heading"
     >
       <HeroSlider />
 
-      <div className="site-container relative z-10 flex flex-1 items-center py-12 lg:py-16">
+      <div className="site-container relative z-10 flex flex-1 items-center py-10 lg:py-12">
         <div className="grid w-full items-center gap-12">
           <div className="relative max-w-[720px]">
             <motion.div {...enter(0)} className="mb-6 flex items-center gap-3 sm:mb-8">
@@ -57,8 +57,8 @@ export function Hero() {
             </motion.p>
 
             <motion.div {...enter(0.24)} className="mt-8 flex flex-wrap gap-3 sm:mt-9">
-              <ArrowLink href="/#products" className="!border-[#000000] !bg-white !text-[#000000] hover:!bg-white hover:!text-[#000000]">Explore Products</ArrowLink>
-              <ArrowLink href="/contact/" variant="outline" className="!border-[#000000] !bg-white !text-[#000000] hover:!bg-white hover:!text-[#000000]">Contact Us</ArrowLink>
+              <ArrowLink href="/#products" className="!rounded-sm !border-[#8B0D1A] !bg-[#8B0D1A] !text-[#FFFFFF] hover:!border-[#6A0914] hover:!bg-[#6A0914] hover:!text-[#FFFFFF]">Explore Products</ArrowLink>
+              <ArrowLink href="/contact/" variant="outline" className="!rounded-sm !border-[#8B0D1A] !bg-[#8B0D1A] !text-[#FFFFFF] hover:!border-[#6A0914] hover:!bg-[#6A0914] hover:!text-[#FFFFFF]">Contact Us</ArrowLink>
             </motion.div>
 
             <motion.ul
