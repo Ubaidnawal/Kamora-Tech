@@ -444,6 +444,22 @@ button {
   animation: hero-slide 16s linear infinite;
 }
 
+.hero-bg-image {
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hero-precision::after {
+  background: radial-gradient(circle at 78% 40%, rgba(255, 255, 255, 0.18), transparent 48%);
+}
+
+@media (max-width: 767px) {
+  .hero-bg-image {
+    object-fit: contain;
+    object-position: center 32%;
+  }
+}
+
 .hero-progress-fill {
   animation: hero-progress 16s linear infinite;
 }
