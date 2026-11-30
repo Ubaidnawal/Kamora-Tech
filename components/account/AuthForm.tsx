@@ -269,7 +269,6 @@ const submitClass =
 
 export function LoginForm() {
   const { user, loading: authLoading, isAuthenticated, login } = useAuth();
-  const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = safeInternalPath(searchParams.get("next"));
   const [email, setEmail] = useState("");
@@ -278,11 +277,18 @@ export function LoginForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [notice, setNotice] = useState<Notice | null>(null);
   const [loading, setLoading] = useState(false);
+  const redirectingRef = useRef(false);
+
+  const goToAfterLogin = (path: string) => {
+    if (redirectingRef.current || typeof window === "undefined") return;
+    redirectingRef.current = true;
+    window.location.replace(path);
+  };
 
   useEffect(() => {
     if (authLoading || !isAuthenticated || !user) return;
-    router.replace(postLoginPath(user, nextPath));
-  }, [authLoading, isAuthenticated, nextPath, router, user]);
+    goToAfterLogin(postLoginPath(user, nextPath));
+  }, [authLoading, isAuthenticated, nextPath, user]);
 
   const validate = (): Errors => {
     const next: Errors = {};
@@ -303,7 +309,7 @@ export function LoginForm() {
     try {
       const profile = await login(email.trim(), password, remember);
       if (!profile) throw new Error("The sign-in response did not include an account.");
-      router.replace(postLoginPath(profile, nextPath));
+      goToAfterLogin(postLoginPath(profile, nextPath));
     } catch (error) {
       setNotice({ tone: "error", text: errorMessage(error, "We couldn't sign you in. Check your details and try again.") });
       setLoading(false);
