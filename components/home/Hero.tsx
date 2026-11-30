@@ -25,9 +25,11 @@ export function Hero() {
       className="hero-precision relative flex min-h-dvh flex-col overflow-hidden pb-4 pt-24 lg:pt-32"
       aria-labelledby="hero-heading"
     >
-      <div className="site-container relative flex flex-1 items-center py-12 lg:py-16">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 xl:gap-16">
-          <div className="relative z-10 max-w-[640px]">
+      <HeroSlider />
+
+      <div className="site-container relative z-10 flex flex-1 items-center py-12 lg:py-16">
+        <div className="grid w-full items-center gap-12">
+          <div className="relative max-w-[720px]">
             <motion.div {...enter(0)} className="mb-6 flex items-center gap-3 sm:mb-8">
               <span className="h-px w-9 bg-brass" aria-hidden="true" />
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-paper/70 sm:text-[11px]">
@@ -72,10 +74,6 @@ export function Hero() {
               ))}
             </motion.ul>
           </div>
-
-          <motion.div {...enter(0.2)} className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-            <HeroSlider />
-          </motion.div>
         </div>
       </div>
 
