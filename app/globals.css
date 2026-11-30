@@ -415,3 +415,51 @@ button {
     border: 0;
   }
 }
+
+@keyframes hero-slide {
+  0%,
+  12.5% {
+    opacity: 1;
+  }
+  15.5%,
+  96.5% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    width: 12.5%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.hero-slide {
+  opacity: 0;
+  animation: hero-slide 16s linear infinite;
+}
+
+.hero-progress-fill {
+  animation: hero-progress 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .hero-slide:first-of-type {
+    opacity: 1 !important;
+  }
+
+  .hero-progress-fill {
+    animation: none !important;
+    width: 100% !important;
+  }
+}
