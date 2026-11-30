@@ -4,7 +4,7 @@ import { Eye, EyeOff, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { useAuth, type AuthUser } from "@/components/auth/AuthProvider";
 import { apiFetch, ApiError } from "@/lib/api";
 
 type Notice = { tone: "info" | "error" | "success"; text: string };
@@ -27,6 +27,20 @@ function safeInternalPath(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return null;
   return value;
 }
+
+function hasAdminRole(profile: AuthUser) {
+  return Boolean(profile.roles?.some((role) => role.toLowerCase() === "admin"));
+}
+
+function postLoginPath(profile: AuthUser, nextPath: string | null) {
+  const normalized = nextPath?.replace(/\/+$/, "") || "";
+  if (nextPath && !["/login", "/register", "/signup"].includes(normalized)) {
+    const adminOnly = normalized === "/admin" || normalized === "/dashboard" || normalized.startsWith("/admin/") || normalized.startsWith("/dashboard/");
+    if (!adminOnly || hasAdminRole(profile)) return nextPath;
+  }
+  return hasAdminRole(profile) ? "/admin/" : "/account/";
+}
+
 const initialSignupValues: SignupValues = {
   full_name: "",
   email: "",
@@ -247,7 +261,7 @@ const submitClass =
   "btn-primary group w-full disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:bg-brass";
 
 export function LoginForm() {
-  const { login } = useAuth();
+  const { user, loading: authLoading, isAuthenticated, login } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = safeInternalPath(searchParams.get("next"));
@@ -257,6 +271,11 @@ export function LoginForm() {
   const [errors, setErrors] = useState<Errors>({});
   const [notice, setNotice] = useState<Notice | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (authLoading || !isAuthenticated || !user) return;
+    router.replace(postLoginPath(user, nextPath));
+  }, [authLoading, isAuthenticated, nextPath, router, user]);
 
   const validate = (): Errors => {
     const next: Errors = {};
@@ -277,7 +296,7 @@ export function LoginForm() {
     try {
       const profile = await login(email.trim(), password, remember);
       if (!profile) throw new Error("The sign-in response did not include an account.");
-      router.push(nextPath ?? "/admin/");
+      router.replace(postLoginPath(profile, nextPath));
     } catch (error) {
       setNotice({ tone: "error", text: errorMessage(error, "We couldn't sign you in. Check your details and try again.") });
       setLoading(false);

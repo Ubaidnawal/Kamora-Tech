@@ -3,7 +3,7 @@
 import { ArrowLeft, Check, ClipboardList, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useCart } from "@/components/cart/CartProvider";
 import { apiFetch } from "@/lib/api";
@@ -52,8 +52,25 @@ export function CheckoutView() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [confirmation, setConfirmation] = useState<{ trackingId: string; orderNumber: string; status: string } | null>(null);
+  const formOwnerRef = useRef<string | null>(null);
 
   useEffect(() => {
+    const owner = user?.id ?? "guest";
+    if (formOwnerRef.current !== owner) {
+      formOwnerRef.current = owner;
+      setForm(
+        user
+          ? {
+              ...emptyForm,
+              fullName: user.full_name || "",
+              email: user.email || "",
+              phone: user.phone || "",
+              businessName: user.company_name || "",
+            }
+          : emptyForm,
+      );
+      return;
+    }
     if (!user) return;
     setForm((current) => ({
       ...current,

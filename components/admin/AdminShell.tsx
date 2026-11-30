@@ -50,7 +50,7 @@ const navigation = [
   { label: "Settings", href: "/dashboard/#settings", icon: Settings },
 ];
 
-function AdminStatusGate({ heading, message }: { heading: string; message: string }) {
+function AdminStatusGate({ heading, message, children }: { heading: string; message: string; children?: ReactNode }) {
   return (
     <div className={`${adminPageClass} px-5 pb-20 pt-36 sm:px-8 lg:pt-44`}>
       <div className="mx-auto max-w-xl border border-[#E2E2E2] bg-[#FFFFFF] p-8 text-center shadow-sm sm:p-12">
@@ -59,6 +59,7 @@ function AdminStatusGate({ heading, message }: { heading: string; message: strin
         </span>
         <h1 className="mt-7 font-title text-2xl font-medium uppercase tracking-wide text-[#000000]">{heading}</h1>
         <p className="mx-auto mt-4 max-w-md font-sans text-sm leading-relaxed text-[#555555]">{message}</p>
+        {children}
       </div>
     </div>
   );
@@ -263,16 +264,26 @@ export function AdminShell({ title, description, children, actions }: AdminShell
     return <AdminStatusGate heading="Verifying session" message="Checking your administrator session against the authentication service." />;
   }
 
-  if (!user || !isAdmin) {
+  if (user && !isAdmin) {
     return (
-      <AdminLoginGate
-        notice={
-          user
-            ? `Signed in as ${user.email}, but this account does not have administrator access. Sign in with an admin account.`
-            : undefined
-        }
-      />
+      <AdminStatusGate
+        heading="Admin access required"
+        message={`Signed in as ${user.full_name || user.email}. This account does not have administrator access.`}
+      >
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <Link href="/account/" className="border border-[#B00020] px-5 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B00020] transition-colors hover:bg-[#B00020] hover:text-[#FFFFFF]">
+            Go to my account
+          </Link>
+          <Link href="/" className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#555555] transition-colors hover:text-[#B00020]">
+            Back to site
+          </Link>
+        </div>
+      </AdminStatusGate>
     );
+  }
+
+  if (!user) {
+    return <AdminLoginGate />;
   }
 
   const notificationCount =

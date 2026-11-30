@@ -44,19 +44,23 @@ export function forgetCsrfToken() {
 }
 
 export const csrfToken = () => {
+  if (typeof window !== "undefined") {
+    try {
+      const stored = window.localStorage.getItem(CSRF_STORAGE_KEY);
+      if (stored) {
+        rememberedCsrfToken = stored;
+        return stored;
+      }
+    } catch {
+      rememberedCsrfToken = "";
+    }
+  }
   if (typeof document === "undefined") return rememberedCsrfToken;
   const match = document.cookie.match(/(?:^|;\s*)csrf_token=([^;]+)/);
   if (match) {
     const token = decodeURIComponent(match[1]);
     rememberCsrfToken(token);
     return token;
-  }
-  if (!rememberedCsrfToken && typeof window !== "undefined") {
-    try {
-      rememberedCsrfToken = window.localStorage.getItem(CSRF_STORAGE_KEY) ?? "";
-    } catch {
-      rememberedCsrfToken = "";
-    }
   }
   return rememberedCsrfToken;
 };
