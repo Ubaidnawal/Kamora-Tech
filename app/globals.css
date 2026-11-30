@@ -453,23 +453,23 @@ button {
 }
 
 .hero-bg-image {
-  object-fit: contain;
-  object-position: center 42%;
+  object-fit: cover;
+  object-position: center 38%;
 }
 
 .hero-precision::after {
-  background: radial-gradient(circle at 78% 35%, rgba(245, 242, 237, 0.22), transparent 50%);
+  background: radial-gradient(circle at 78% 35%, rgba(245, 242, 237, 0.18), transparent 50%);
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero-bg-image {
-    object-position: center 30%;
+    object-position: center 32%;
   }
 }
 
 @media (max-width: 767px) {
   .hero-bg-image {
-    object-position: center 24%;
+    object-position: center 28%;
   }
 }
 
