@@ -171,7 +171,7 @@ export function UsersPanel() {
                 value={user.status}
                 disabled={updatingId === user.id}
                 onChange={(event) => void updateStatus(user, event.target.value as UserStatus)}
-                className={`${inputClass} min-w-[9rem]`}
+                className={`${inputClass} min-w-0`}
               >
                 {statusOptions.map((option) => (
                   <option key={option} value={option}>

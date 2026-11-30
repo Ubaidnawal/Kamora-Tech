@@ -86,14 +86,14 @@ export function ReportsPanel() {
       >
         {reports.data.monthly_orders.length ? (
           <div className="font-sans text-xs">
-            <div className="grid grid-cols-2 gap-4 border-b border-[#B00020]/30 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#000000]/50">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-b border-[#B00020]/30 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#000000]/50">
               <span>Month</span>
               <span className="text-right">Orders</span>
             </div>
             {reports.data.monthly_orders.map((entry) => (
               <div
                 key={entry.month}
-                className="grid grid-cols-2 gap-4 border-b border-[#E2E2E2]/10 py-2 text-[#000000]/75 last:border-0"
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-b border-[#E2E2E2]/10 py-2 text-[#000000]/75 last:border-0"
               >
                 <span>{entry.month}</span>
                 <span className="text-right font-condense text-base text-[#000000]">{entry.orders}</span>

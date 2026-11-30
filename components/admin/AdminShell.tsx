@@ -319,13 +319,13 @@ export function AdminShell({ title, description, children, actions }: AdminShell
   };
 
   return (
-    <div className={`${adminPageClass} admin-theme`}>
-      <aside className="admin-sidebar admin-no-print fixed bottom-0 left-0 top-[100px] z-30 hidden w-64 border-r border-[#B00020] lg:top-[114px] lg:block">
+    <div className={`${adminPageClass} admin-theme flex min-h-screen`}>
+      <aside className="admin-sidebar admin-no-print sticky top-0 hidden h-screen w-64 shrink-0 border-r border-[#B00020] lg:block">
         <Sidebar {...sidebarProps} />
       </aside>
 
-      <div className="pt-[100px] lg:pl-64 lg:pt-[114px]">
-        <header className="admin-topbar admin-no-print border-b border-[#E2E2E2] bg-[#FFFFFF] px-5 py-5 sm:px-8">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="admin-topbar admin-no-print sticky top-0 z-30 border-b border-[#E2E2E2] bg-[#FFFFFF] px-5 py-5 sm:px-8">
           <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="min-w-0">
               <p className="font-sans text-[9px] font-semibold uppercase tracking-[0.22em] text-[#B00020]">Admin / Control center</p>
@@ -375,13 +375,39 @@ export function AdminShell({ title, description, children, actions }: AdminShell
               </button>
             </div>
           </div>
+
+          <nav aria-label="Admin top navigation" className="admin-no-print mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#E2E2E2] pt-4 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#555555]">
+            <span className="text-[#B00020]">Kamora Tech Admin</span>
+            <Link href="/dashboard/" className="transition-colors hover:text-[#B00020]">Overview</Link>
+            <Link href="/admin/orders" className="transition-colors hover:text-[#B00020]">Orders</Link>
+            <Link href="/admin/products" className="transition-colors hover:text-[#B00020]">Products</Link>
+            <Link href="/admin/complaints" className="transition-colors hover:text-[#B00020]">Complaints</Link>
+            <Link href="/dashboard/#settings" className="transition-colors hover:text-[#B00020]">Settings</Link>
+          </nav>
         </header>
 
-        <main className="admin-shell-main space-y-6 px-5 py-8 sm:px-8 lg:py-10">{children}</main>
+        <main className="admin-shell-main min-w-0 flex-1 space-y-6 px-5 py-8 sm:px-8 lg:py-10">{children}</main>
+
+        <footer className="admin-no-print border-t border-[#E2E2E2] bg-[#FFFFFF] px-5 py-6 sm:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-condense text-lg tracking-[0.18em] text-[#B00020]">KAMORA TECH</p>
+              <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-[#666666]">Administration console</p>
+            </div>
+            <nav aria-label="Admin footer navigation" className="flex flex-wrap gap-x-4 gap-y-2 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#555555]">
+              <Link href="/dashboard/" className="transition-colors hover:text-[#B00020]">Dashboard</Link>
+              <Link href="/admin/orders" className="transition-colors hover:text-[#B00020]">Orders</Link>
+              <Link href="/admin/products" className="transition-colors hover:text-[#B00020]">Products</Link>
+              <Link href="/admin/complaints" className="transition-colors hover:text-[#B00020]">Complaints</Link>
+              <Link href="/dashboard/#settings" className="transition-colors hover:text-[#B00020]">Settings</Link>
+            </nav>
+            <p className="font-sans text-[10px] text-[#777777]">© 2026 Kamora Tech. Admin area.</p>
+          </div>
+        </footer>
       </div>
 
       {menuOpen && (
-        <div className="admin-no-print fixed inset-x-0 bottom-0 top-[100px] z-40 lg:hidden">
+        <div className="admin-no-print fixed inset-0 z-40 lg:hidden">
           <button
             type="button"
             aria-label="Close admin navigation"
