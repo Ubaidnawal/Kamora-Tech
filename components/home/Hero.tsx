@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { HeroVisual } from "@/components/home/HeroVisual";
+import { HeroSlider } from "@/components/home/HeroSlider";
 import { ArrowLink } from "@/components/site/ArrowLink";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -74,7 +74,7 @@ export function Hero() {
           </div>
 
           <motion.div {...enter(0.2)} className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-            <HeroVisual />
+            <HeroSlider />
           </motion.div>
         </div>
       </div>
