@@ -32,20 +32,11 @@ function hasAdminRole(profile: AuthUser) {
   return Boolean(profile.roles?.some((role) => role.toLowerCase() === "admin"));
 }
 
-const protectedCustomerPrefixes = ["/account", "/checkout", "/orders", "/profile", "/cart", "/track-complaint"];
-
-function isProtectedCustomerPath(path: string) {
-  return protectedCustomerPrefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
-}
-
 function postLoginPath(profile: AuthUser, nextPath: string | null) {
-  const admin = hasAdminRole(profile);
+  if (!hasAdminRole(profile)) return "/";
   const normalized = nextPath?.replace(/\/+$/, "") || "";
-  if (normalized && !["/login", "/register", "/signup"].includes(normalized)) {
-    const adminPath = normalized === "/admin" || normalized === "/dashboard" || normalized.startsWith("/admin/") || normalized.startsWith("/dashboard/");
-    if ((admin && (adminPath || isProtectedCustomerPath(normalized))) || (!admin && isProtectedCustomerPath(normalized))) return nextPath!;
-  }
-  return admin ? "/admin/" : "/account/";
+  const adminPath = normalized === "/admin" || normalized === "/dashboard" || normalized.startsWith("/admin/") || normalized.startsWith("/dashboard/");
+  return adminPath ? nextPath! : "/admin/";
 }
 
 const initialSignupValues: SignupValues = {
