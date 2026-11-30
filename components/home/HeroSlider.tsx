@@ -27,10 +27,10 @@ export function HeroSlider() {
           style={{ animationDelay: `${index * 2}s` }}
         />
       ))}
-      <div className="pointer-events-none absolute inset-0" style={{ backgroundColor: "rgba(255, 255, 255, 0.12)" }} aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0" style={{ backgroundColor: "rgba(245, 242, 237, 0.14)" }} aria-hidden="true" />
       <div
         className="pointer-events-none absolute inset-0"
-        style={{ background: "linear-gradient(90deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.46) 46%, rgba(255,255,255,0.08) 100%)" }}
+        style={{ background: "linear-gradient(90deg, rgba(245,242,237,0.9) 0%, rgba(245,242,237,0.62) 48%, rgba(245,242,237,0.14) 100%)" }}
         aria-hidden="true"
       />
     </div>

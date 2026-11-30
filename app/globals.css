@@ -18,6 +18,13 @@
   --ink-deep: var(--color-black);
   --paper: var(--color-cream);
   --brass: var(--color-burgundy);
+  --site-header-height: 100px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-header-height: 114px;
+  }
 }
 
 * {
@@ -279,6 +286,7 @@ button {
   isolation: isolate;
   background: var(--hero-black);
   color: var(--hero-cream);
+  padding-top: calc(var(--site-header-height) + 12px);
 }
 
 .hero-precision::before,
@@ -446,11 +454,23 @@ button {
 
 .hero-bg-image {
   object-fit: contain;
-  object-position: center 45%;
+  object-position: center 42%;
 }
 
 .hero-precision::after {
-  background: radial-gradient(circle at 78% 40%, rgba(255, 255, 255, 0.18), transparent 48%);
+  background: radial-gradient(circle at 78% 35%, rgba(245, 242, 237, 0.22), transparent 50%);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-bg-image {
+    object-position: center 30%;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-bg-image {
+    object-position: center 24%;
+  }
 }
 
 .hero-progress-fill {
