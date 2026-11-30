@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight, MoveUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MoveUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/home/Hero";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
@@ -13,6 +14,7 @@ import { Marquee } from "@/components/site/Marquee";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { faqs, projects, standards } from "@/lib/data";
+import { products } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Kamora Tech — Websites, Software & Digital Solutions",
@@ -27,11 +29,70 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const showcase = [
+    { label: "Business Website", image: products.find((item) => item.slug === "business-website")?.image ?? "/products/business-website.png", href: "/products/business-website/" },
+    { label: "Custom Software", image: products.find((item) => item.slug === "custom-software-development")?.image ?? "/products/custom-software-development.png", href: "/products/custom-software-development/" },
+    { label: "E-Commerce Website", image: products.find((item) => item.slug === "e-commerce-website")?.image ?? "/products/e-commerce-website.png", href: "/products/e-commerce-website/" },
+    { label: "Hospital Website", image: products.find((item) => item.slug === "hospital-management-system")?.image ?? "/products/hospital-management-system.png", href: "/products/hospital-management-system/" },
+    { label: "Ice Cream Website", image: "/products/ice-cream-website.png", href: "/portfolio/" },
+    { label: "Portfolio Website", image: products.find((item) => item.slug === "portfolio-website")?.image ?? "/products/portfolio-website.png", href: "/products/portfolio-website/" },
+    { label: "Restaurant Website", image: products.find((item) => item.slug === "restaurant-website")?.image ?? "/products/restaurant-website.png", href: "/products/restaurant-website/" },
+    { label: "School Website", image: products.find((item) => item.slug === "school-management-system")?.image ?? "/products/school-management-system.png", href: "/products/school-management-system/" },
+  ];
+
   return (
-    <>
+    <div className="business-home">
       <Hero />
       <FeaturedProducts />
       <Marquee />
+
+      <section id="showcase" className="scroll-mt-28 border-b border-white/10 bg-ink py-16 md:py-20 lg:py-24">
+        <div className="site-container">
+          <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+            <Reveal className="max-w-3xl">
+              <span className="inline-flex items-center gap-3 text-sm font-medium text-paper-dim/70">
+                <span className="h-px w-8 bg-brass" aria-hidden="true" />
+                Built for every business / 03
+              </span>
+              <h2 className="section-title mt-5 text-paper-pure">One studio. Every digital surface.</h2>
+              <p className="body-copy mt-5">
+                Real design directions for the websites and systems we build — from local service brands to operational platforms.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <ArrowLink href="/portfolio/" variant="text">See the full portfolio</ArrowLink>
+            </Reveal>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {showcase.map((item, index) => (
+              <Reveal key={item.label} delay={index * 0.04} className="h-full">
+                <Link
+                  href={item.href}
+                  className="group relative block h-full overflow-hidden rounded-lg border border-white/10 bg-background focus-visible:outline-brass"
+                >
+                  <Image
+                    src={item.image}
+                    alt={`${item.label} design preview`}
+                    width={1672}
+                    height={941}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-editorial group-hover:scale-[1.04] motion-reduce:transition-none"
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
+                    <span className="font-title text-sm font-semibold uppercase tracking-wide text-white">{item.label}</span>
+                    <span className="flex h-8 w-8 items-center justify-center border border-white/30 text-white transition-colors group-hover:border-brass group-hover:bg-brass">
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       <section id="work" className="scroll-mt-28 border-b border-white/10 bg-background py-16 md:py-20 lg:py-24">
         <div className="site-container">
@@ -167,6 +228,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }

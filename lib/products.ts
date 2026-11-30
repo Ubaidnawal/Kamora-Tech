@@ -51,7 +51,7 @@ export const products: Product[] = [
   {
     slug: "e-commerce-website",
     name: "E-Commerce Website",
-    image: "/products/e-commerce-website.svg",
+    image: "/products/e-commerce-website.png",
     category: "Website Development",
     categoryHref: website.href,
     summary: "A storefront built around product storytelling, simple catalogue management and a focused checkout experience.",
@@ -65,7 +65,7 @@ export const products: Product[] = [
   {
     slug: "hospital-management-system",
     name: "Hospital Management System",
-    image: "/products/hospital-management-system.svg",
+    image: "/products/hospital-management-system.png",
     category: "Management Systems",
     categoryHref: management.href,
     summary: "A purpose-built internal system that replaces scattered tools with one calm working view.",
@@ -83,7 +83,7 @@ export const products: Product[] = [
   {
     slug: "school-management-system",
     name: "School Management System",
-    image: "/products/school-management-system.svg",
+    image: "/products/school-management-system.png",
     category: "Management Systems",
     categoryHref: management.href,
     summary: "A structured system for student, staff and scheduling information in one place.",
@@ -101,7 +101,7 @@ export const products: Product[] = [
   {
     slug: "restaurant-website",
     name: "Restaurant Website",
-    image: "/products/restaurant-website.svg",
+    image: "/products/restaurant-website.png",
     category: "Website Development",
     categoryHref: website.href,
     summary: "A focused restaurant presence with clear information and a direct path to enquiry or booking.",
@@ -119,7 +119,7 @@ export const products: Product[] = [
   {
     slug: "business-website",
     name: "Business Website",
-    image: "/products/business-website.svg",
+    image: "/products/business-website.png",
     category: "Website Development",
     categoryHref: website.href,
     summary: businessProject.summary,
@@ -133,7 +133,7 @@ export const products: Product[] = [
   {
     slug: "portfolio-website",
     name: "Portfolio Website",
-    image: "/products/portfolio-website.svg",
+    image: "/products/portfolio-website.png",
     category: "Website Development",
     categoryHref: website.href,
     summary: "A curated, typographic home for selected work and professional identity.",
@@ -193,7 +193,7 @@ export const products: Product[] = [
   {
     slug: "custom-software-development",
     name: "Custom Software Development",
-    image: "/products/custom-software-development.svg",
+    image: "/products/custom-software-development.png",
     category: "Software Development",
     categoryHref: software.href,
     summary: "Business software shaped around real workflows, dashboards and the work your team actually does.",

@@ -342,6 +342,29 @@ button {
   color: #000000;
 }
 
+.business-home {
+  --brass: #b00020;
+  --accent: #b00020;
+}
+
+.business-home .hero-precision {
+  --hero-burgundy: #b00020;
+}
+
+.business-home .hero-precision::after {
+  background:
+    radial-gradient(circle at 78% 40%, rgba(176, 0, 32, 0.24), transparent 46%),
+    radial-gradient(circle at 10% 88%, rgba(176, 0, 32, 0.1), transparent 42%);
+}
+
+.business-home .hero-panel-glass {
+  border-color: rgba(176, 0, 32, 0.28);
+}
+
+.business-home .glow-brass {
+  box-shadow: 0 0 0 1px rgba(176, 0, 32, 0.25), 0 30px 80px -40px rgba(176, 0, 32, 0.45);
+}
+
 .admin-print-only {
   display: none;
 }
