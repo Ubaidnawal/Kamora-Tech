@@ -278,19 +278,19 @@ export function Header() {
   );
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="site-header-red fixed inset-x-0 top-0 z-50">
       <div className="h-px w-full bg-white/[0.06]">
         <div className="h-full bg-brass transition-[width] duration-150 ease-linear" style={{ width: `${progress}%` }} aria-hidden="true" />
       </div>
 
       <div
-        className={`border-b transition-all duration-500 ease-editorial ${
+        className={`site-navbar border-b transition-all duration-500 ease-editorial ${
           scrolled || menuOpen
             ? "border-brass/30 bg-background backdrop-blur-xl"
             : "border-brass/20 bg-background"
         }`}
       >
-        <div className="border-b border-brass/20">
+        <div className="site-topbar border-b border-brass/20">
           <div className="site-container flex h-8 items-center justify-between gap-4">
             <a
               href={`mailto:${contactEmail}`}
