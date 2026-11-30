@@ -370,7 +370,7 @@ export function Header() {
               ) : (
                 <>
                   <Link
-                    href="/login/"
+                    href="/login/?next=/account/"
                     aria-current={isActive("/login/") ? "page" : undefined}
                     className={`font-sans text-[9px] font-semibold uppercase tracking-[0.14em] transition-colors duration-200 xl:text-[10px] ${
                       isActive("/login/") ? "text-brass" : "text-paper-dim hover:text-paper-pure"
@@ -522,7 +522,7 @@ export function Header() {
                   !authLoading && (
                     <div className="grid grid-cols-2 gap-3">
                       <Link
-                        href="/login/"
+                        href="/login/?next=/account/"
                         onClick={() => setMenuOpen(false)}
                         aria-current={isActive("/login/") ? "page" : undefined}
                         className="btn-outline !min-h-12 !px-4 !py-3 !text-[10px]"
