@@ -365,16 +365,13 @@ button {
   box-shadow: 0 0 0 1px rgba(176, 0, 32, 0.25), 0 30px 80px -40px rgba(176, 0, 32, 0.45);
 }
 
-.site-header-red .site-topbar,
-.site-header-red .site-navbar {
+.site-header-red .site-topbar {
   background-color: #b00020 !important;
   border-color: rgba(255, 255, 255, 0.28) !important;
 }
 
 .site-header-red .site-topbar *,
-.site-header-red .site-navbar *,
-.site-header-red .site-topbar svg,
-.site-header-red .site-navbar svg {
+.site-header-red .site-topbar svg {
   color: #ffffff !important;
 }
 
