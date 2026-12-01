@@ -20,7 +20,7 @@ export function Hero() {
 
   return (
     <section
-      className="hero-precision relative flex flex-col overflow-hidden pb-4"
+      className="hero-precision relative flex min-h-[64svh] flex-col overflow-hidden pb-2 sm:min-h-[68svh] lg:min-h-[72svh]"
       aria-labelledby="hero-heading"
     >
       <HeroSlider />

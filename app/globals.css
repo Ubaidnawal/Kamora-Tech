@@ -452,9 +452,16 @@ button {
   animation: hero-slide 16s linear infinite;
 }
 
-.hero-bg-image {
+.hero-bg-backdrop {
   object-fit: cover;
   object-position: center 38%;
+  filter: blur(22px) brightness(0.86);
+  transform: scale(1.08);
+}
+
+.hero-bg-image {
+  object-fit: contain;
+  object-position: center 45%;
 }
 
 .hero-precision::after {
@@ -462,14 +469,22 @@ button {
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero-bg-image {
+  .hero-bg-backdrop {
     object-position: center 32%;
+  }
+
+  .hero-bg-image {
+    object-position: center 36%;
   }
 }
 
 @media (max-width: 767px) {
-  .hero-bg-image {
+  .hero-bg-backdrop {
     object-position: center 28%;
+  }
+
+  .hero-bg-image {
+    object-position: center 30%;
   }
 }
 
@@ -483,7 +498,7 @@ button {
     opacity: 0 !important;
   }
 
-  .hero-slide:first-of-type {
+  .hero-slide[data-first="true"] {
     opacity: 1 !important;
   }
 
